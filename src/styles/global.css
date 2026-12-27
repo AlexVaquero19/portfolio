@@ -1,6 +1,27 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Archivo', sans-serif;
+    --font-display: 'DM Serif Display', serif;
+
+    --color-brand-50: #f0fdf4;
+    --color-brand-100: #dcfce7;
+    --color-brand-200: #bbf7d0;
+    --color-brand-300: #86efac;
+    --color-brand-400: #4ade80;
+    --color-brand-500: #4c979b;
+    --color-brand-600: #366a7f;
+    --color-brand-700: #2d5a6b;
+    --color-brand-800: #1e3a4a;
+    --color-brand-900: #0f1d2a;
+    --color-brand-950: #020617;
+
+    --animate-gradient-shift: gradient-shift 3s ease infinite;
+    --animate-float: float 3s ease-in-out infinite;
+    --animate-ripple: ripple 0.6s ease-out;
+}
 
 /* Glass Morphism */
 .glass {
@@ -256,10 +277,15 @@ button:focus-visible {
 }
 
 /* Smooth transitions for theme toggle */
-* {
-    transition-property: background-color, border-color, color;
-    transition-duration: 0.3s;
-    transition-timing-function: ease;
+@layer base {
+    html,
+    body,
+    nav,
+    footer {
+        transition-property: background-color, border-color, color;
+        transition-duration: 0.25s;
+        transition-timing-function: ease;
+    }
 }
 
 /* Prevent transition on page load */

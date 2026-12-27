@@ -14,7 +14,7 @@ export const about = {
   tagline: "Crafting Robust with .NET",
   description: "I'm a Software Developer with 4+ years of experience building mission-critical applications for aerospace and logistics industries. I transform complex requirements into scalable, high-performance solutions.",
   story: [
-    "I fell in love with programming during my vocational training, where I discovered that <strong class='text-slate-900 dark:text-white'>solving complex problems with elegant code</strong>.",
+    "I fell in love with programming during my vocational training, where I discovered the joy of <strong class='text-slate-900 dark:text-white'>solving complex problems with elegant code</strong>.",
     "What drives me? The challenge of taking messy, real-world requirements and transforming them into <strong class='text-slate-900 dark:text-white'>clean, scalable, and maintainable solutions</strong>. I've built emergency management systems for maritime rescue, desktop applications for Airbus aerospace systems, and logistics platforms handling thousands of daily transactions.",
     "I specialize in the <strong class='text-brand-500'>.NET ecosystem</strong> because it offers the perfect balance of power, flexibility, and enterprise reliability. From Blazor web apps to WPF desktop solutions, I leverage modern frameworks to build software that <strong class='text-slate-900 dark:text-white'>actually works under pressure</strong>.",
     "Beyond code, I'm passionate about <strong class='text-slate-900 dark:text-white'>continuous learning</strong>. Technology evolves rapidly, and I make it a priority to stay current with industry trends, best practices, and emerging tools."
@@ -55,8 +55,19 @@ export const about = {
   ]
 };
 
+export function getYearsOfExperience(startYear = 2021, startMonth = 8): number {
+  const now = new Date();
+  let years = now.getFullYear() - startYear;
+  if (now.getMonth() < startMonth) {
+    years -= 1;
+  }
+  return Math.max(years, 1);
+}
+
+export const yearsOfExperience = getYearsOfExperience();
+
 export const stats = [
-  { value: "4+", label: "Years Experience" }
+  { value: `${yearsOfExperience}+`, label: "Years Experience" }
 ];
 
 export const experience = [
@@ -101,7 +112,7 @@ export const experience = [
       "Worked in <strong class='text-slate-900 dark:text-white'>Agile methodology</strong> with sprint planning and daily standups",
       "Implemented <strong class='text-slate-900 dark:text-white'>MVVM pattern with Material Design</strong> for intuitive interfaces"
     ],
-    technologies: ["WPF", ".NET 5", "MVVM", "Agile"],
+    technologies: ["WPF", ".NET 6", "MVVM", "Agile"],
     icon: "fas fa-rocket",
     iconColor: "text-purple-500"
   },
@@ -180,7 +191,7 @@ export const courses = [
     icon: "fa-brands fa-python",
     text: "text-green-500",
     bg: "bg-green-500/5",
-    gradient: "from-brand-500/5 to-v-500/5",
+    gradient: "from-brand-500/5 to-green-500/5",
     border: "border-green-500/20"
   }
 ];

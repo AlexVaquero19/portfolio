@@ -1,5 +1,5 @@
 ---
-import { projects } from '../data/portfolio';
+import { projects, personalInfo } from '../data/portfolio';
 
 const featured = projects.find(p => p.featured);
 const others = projects.filter(p => !p.featured);
@@ -24,24 +24,47 @@ const statusBorderColors: Record<string, string> = {
 ---
 
 <section id="projects" class="max-w-7xl mx-auto px-6 mb-12">
-  <h2 class="text-4xl md:text-5xl font-display font-bold mb-16 text-center">
-    Featured <span class="text-brand-500">Projects</span>
+  <h2 class="text-4xl md:text-5xl font-display font-bold mb-8 text-center">
+    <span data-i18n="projects.title1">Featured</span> <span class="text-brand-500" data-i18n="projects.title2">Projects</span>
   </h2>
+
+  <!-- Filter Buttons -->
+  <div class="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label="Filter projects">
+    {[
+      { id: 'All', key: 'projects.filterAll' },
+      { id: 'Production', key: 'projects.filterProduction' },
+      { id: 'Open Source', key: 'projects.filterOpenSource' },
+      { id: 'Education', key: 'projects.filterEducation' },
+    ].map((filter, idx) => (
+      <button
+        type="button"
+        data-project-filter={filter.id}
+        data-i18n={filter.key}
+        class={`project-filter-btn px-5 py-2 rounded-full text-sm font-bold border transition-all cursor-pointer ${
+          idx === 0
+            ? 'bg-brand-500 text-white border-brand-500'
+            : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-500 hover:text-brand-500'
+        }`}
+      >
+        {filter.id}
+      </button>
+    ))}
+  </div>
   
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
     <!-- Featured Project -->
     {featured && (
-      <div class="md:col-span-2 group relative bg-gradient-to-br from-brand-500/10 to-cyan-500/10 rounded-[40px] overflow-hidden border-2 border-brand-500/30 hover:border-brand-500 transition-all">
+      <div data-project-status={featured.status} class="project-card md:col-span-2 group relative bg-gradient-to-br from-brand-500/10 to-cyan-500/10 rounded-[40px] overflow-hidden border-2 border-brand-500/30 hover:border-brand-500 transition-all">
         <div class="p-10 space-y-6">
           <div class="flex justify-between items-start">
             <div>
               <div class={`inline-block px-3 py-1 ${statusColors[featured.status]} text-white rounded-full text-xs font-bold uppercase mb-3`}>
                 {featured.status}
               </div>
-              <h3 class="text-3xl font-bold mb-2">{featured.title}</h3>
-              <p class="text-slate-500 dark:text-slate-400 mb-4">{featured.description}</p>
+              <h3 class="text-3xl font-bold mb-2" data-i18n="proj.0.title">{featured.title}</h3>
+              <p class="text-slate-500 dark:text-slate-400 mb-4" data-i18n="proj.0.desc">{featured.description}</p>
             </div>
-            <a href={featured.link} aria-label="Maritime Link" target="_blank" class="text-brand-500 text-3xl hover:scale-110 transition-transform">
+            <a href={featured.link} aria-label="Maritime Link" target="_blank" rel="noopener noreferrer" class="text-brand-500 text-3xl hover:scale-110 transition-transform">
               <i class={featured.linkType === 'github' ? 'fab fa-github' : 'fa-solid fa-external-link-alt'}></i>
             </a>
           </div>
@@ -65,8 +88,8 @@ const statusBorderColors: Record<string, string> = {
     )}
 
     <!-- Other Projects -->
-    {others.map((project) => (
-      <div class={`group relative  rounded-[40px] overflow-hidden border transition-all bg-gradient-to-br ${statusGradientColors[project.status]}
+    {others.map((project, i) => (
+      <div data-project-status={project.status} class={`project-card group relative rounded-[40px] overflow-hidden border transition-all bg-gradient-to-br ${statusGradientColors[project.status]}
                   ${project.achievements.length > 2 ? 'md:col-span-2' : ''} ${statusBorderColors[project.status]}`}>
         <div class="p-8 space-y-4">
           <div class="flex justify-between items-start">
@@ -74,13 +97,13 @@ const statusBorderColors: Record<string, string> = {
               <div class={`inline-block px-3 py-1 ${statusColors[project.status]} text-white rounded-full text-xs font-bold uppercase mb-3`}>
                 {project.status}
               </div>
-              <h3 class="text-2xl font-bold">{project.title}</h3>
+              <h3 class="text-2xl font-bold" data-i18n={`proj.${i + 1}.title`}>{project.title}</h3>
             </div>
-            <a href={project.link} aria-label={`GitHub Link ${project.title}`} target="_blank" class="text-brand-500 text-2xl hover:scale-110 transition-transform">
+            <a href={project.link} aria-label={`GitHub Link ${project.title}`} target="_blank" rel="noopener noreferrer" class="text-brand-500 text-2xl hover:scale-110 transition-transform">
               <i class={project.linkType === 'github' ? 'fab fa-github' : 'fa-solid fa-external-link-alt'}></i>
             </a>
           </div>
-          <p class="text-slate-500 dark:text-slate-400">{project.description}</p>
+          <p class="text-slate-500 dark:text-slate-400" data-i18n={`proj.${i + 1}.desc`}>{project.description}</p>
           
           {project.achievements.length > 2 ? (
             <div class="grid md:grid-cols-2 gap-3 text-sm text-slate-600 dark:text-slate-400">
@@ -114,9 +137,9 @@ const statusBorderColors: Record<string, string> = {
 
   <!-- GitHub Activity CTA -->
   <div class="mt-12 text-center">
-    <a href="https://github.com/AlexVaquero19" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-bold hover:scale-105 transition-transform">
+    <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-bold hover:scale-105 transition-transform">
       <i class="fab fa-github text-2xl"></i>
-      <span>View All Projects on GitHub</span>
+      <span data-i18n="projects.viewAll">View All Projects on GitHub</span>
       <i class="fas fa-arrow-right"></i>
     </a>
   </div>

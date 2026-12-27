@@ -16,17 +16,17 @@ const levelColors = {
 
 <section id="skills" class="max-w-7xl mx-auto px-6 mb-32">
   <h2 class="text-4xl md:text-5xl font-display font-bold mb-16 text-center">
-    Technical <span class="text-brand-500">Expertise</span>
+    <span data-i18n="skills.title1">Technical</span> <span class="text-brand-500" data-i18n="skills.title2">Expertise</span>
   </h2>
 
   <div class="grid md:grid-cols-3 sm:grid-cols-2 xs:grid-cols-1 gap-4">
-    {skillCategories.map((category) => (
+    {skillCategories.map((category, i) => (
       <div class={`p-8 bg-gradient-to-br ${category.gradient} rounded-3xl border ${category.border}`}>
         <div class="flex items-center gap-3 mb-6">
           <div class={`w-12 h-12 ${category.color} rounded-xl flex items-center justify-center text-white text-xl`}>
             <i class={category.icon}></i>
           </div>
-          <h3 class="text-2xl font-bold cursor-default">{category.title}</h3>
+          <h3 class="text-2xl font-bold cursor-default" data-i18n={`skills.cat.${i}`}>{category.title}</h3>
         </div>
         <div class="space-y-4">
           {category.skills.map((skill) => (
@@ -47,7 +47,7 @@ const levelColors = {
 
   <!-- Development Tools -->
   <div class="mt-12">
-    <h3 class="text-2xl font-bold mb-6 text-center">Development Environment</h3>
+    <h3 class="text-2xl font-bold mb-6 text-center" data-i18n="skills.tools">Development Environment</h3>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       {tools.map((tool) => (
         <div class={`flex items-center justify-center gap-3 p-4 rounded-2xl border bg-gradient-to-br ${tool.gradient}
@@ -62,14 +62,14 @@ const levelColors = {
   <!-- Interests -->
   <div class="mt-12 p-10 rounded-[32px] bg-gradient-to-br from-brand-500/5 to-cyan-500/5 border border-brand-500/20">
     <h3 class="text-3xl font-display font-bold mb-8 text-center">
-      <i class="fa-solid fa-heart text-brand-500"></i> Beyond <span class="text-brand-500">Coding</span>
+      <i class="fa-solid fa-heart text-brand-500"></i> <span data-i18n="skills.beyond1">Beyond</span> <span class="text-brand-500" data-i18n="skills.beyond2">Coding</span>
     </h3>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      {interests.map((interest) => (
+      {interests.map((interest, i) => (
         <div class={`flex flex-col items-center justify-center gap-3 p-4 rounded-2xl border from-brand-500/5 to-brand-500/5 hover:scale-105 
                      transition-transform border-brand-500/20 bg-brand-500/5`}>
           <i class={`${interest.icon} text-3xl text-brand-500`}></i>
-          <p class={`font-bold cursor-default ${interest.italic ? 'italic' : ''}`}>{interest.name}</p>
+          <p class={`font-bold cursor-default ${interest.italic ? 'italic' : ''}`} data-i18n={`interests.${i}`}>{interest.name}</p>
         </div>
       ))}
     </div>

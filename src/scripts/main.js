@@ -1,3 +1,7 @@
+import { translations } from '../data/i18n';
+import { htmlTranslations, contentTranslations } from '../data/portfolio-i18n';
+import { getYearsOfExperience } from '../data/portfolio';
+
 // Theme Toggle Logic
 const themeBtn = document.getElementById('theme-toggle');
 const themeIcon = document.getElementById('theme-icon');
@@ -7,11 +11,6 @@ const menuOpen = document.getElementById('menu-open');
 const menuClose = document.getElementById('menu-close');
 const mobileMenu = document.getElementById('mobile-menu');
 const mobileLinks = document.querySelectorAll('.mobile-link');
-
-// Dynamic Years of Experience Calculation
-const startYear = 2021;
-const currentYear = new Date().getFullYear()-1;
-const experience = currentYear - startYear;
 
 // Toggle Mobile Menu
 function toggleMenu() {
@@ -32,21 +31,17 @@ function syncIcon() {
     }
 }
 
-// Initialize theme from localStorage
 syncIcon();
 
-if(localStorage.theme === 'light') {
-    document.documentElement.classList.toggle('dark');
-}
+// Remove preload class on next frame so transitions only run on user interaction
+requestAnimationFrame(() => {
+    document.documentElement.classList.remove('preload');
+});
 
 // Theme Toggle Handler
 themeBtn.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    if (document.documentElement.classList.contains('dark')) {
-        localStorage.theme = 'dark';
-    } else {
-        localStorage.theme = 'light';
-    }
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
     syncIcon();
 });
 
@@ -72,8 +67,8 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe all sections
 document.querySelectorAll('section').forEach((section, index) => {
-    section.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000');
-    section.style.transitionDelay = `${index * 100}ms`;
+    section.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-300');
+    section.style.transitionDelay = `${index * 50}ms`;
     observer.observe(section);
 });
 
@@ -148,11 +143,10 @@ function highlightNavigation() {
     });
 }
 
-window.addEventListener('scroll', highlightNavigation);
+// Apply debounce to scroll handlers
+window.addEventListener('scroll', debounce(highlightNavigation, 50));
 
 // Parallax Effect for Hero Section
-let lastScrollY = window.scrollY;
-
 function parallaxScroll() {
     const scrolled = window.scrollY;
     const parallaxElements = document.querySelectorAll('.parallax');
@@ -162,16 +156,14 @@ function parallaxScroll() {
         const yPos = -(scrolled * speed);
         element.style.transform = `translateY(${yPos}px)`;
     });
-    
-    lastScrollY = scrolled;
 }
 
 window.addEventListener('scroll', () => {
     requestAnimationFrame(parallaxScroll);
 });
 
-// Add Ripple Effect to Buttons
-document.querySelectorAll('a[class*="rounded-full"], button').forEach(button => {
+// Add Ripple Effect to Buttons (skip fixed-position buttons like #back-to-top)
+document.querySelectorAll('a[class*="rounded-full"], button:not(#back-to-top)').forEach(button => {
     button.classList.add('btn-ripple');
 });
 
@@ -192,19 +184,14 @@ document.querySelectorAll('img[loading="lazy"]').forEach(img => {
 });
 
 // Navbar Scroll Effect
-let lastScroll = 0;
 const navbar = document.querySelector('nav');
 
 window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-    
-    if (currentScroll <= 0) {
+    if (window.scrollY <= 0) {
         navbar.classList.remove('shadow-lg');
     } else {
         navbar.classList.add('shadow-lg');
     }
-    
-    lastScroll = currentScroll;
 });
 
 // Enhanced Card Hover Effects with 3D Tilt
@@ -228,20 +215,6 @@ document.querySelectorAll('.bento-card, .card-3d').forEach(card => {
     });
 });
 
-// Skill Progress Bars Animation
-function animateSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-    
-    skillBars.forEach(bar => {
-        const width = bar.dataset.width;
-        bar.style.width = '0%';
-        
-        setTimeout(() => {
-            bar.style.width = width;
-        }, 100);
-    });
-}
-
 // Performance Optimization: Debounce Scroll Events
 function debounce(func, wait = 10) {
     let timeout;
@@ -255,54 +228,131 @@ function debounce(func, wait = 10) {
     };
 }
 
-// Apply debounce to scroll handlers
-window.addEventListener('scroll', debounce(highlightNavigation, 50));
-
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    // Remove preload class to enable transitions
     document.body.classList.remove('preload');
-    
-    // Trigger initial animations
     highlightNavigation();
 });
 
-// Function to initialize scroll animations
-function initScrollAnimations() {
-    const observerOptions = { 
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
+// Scroll Progress Bar & Back to Top Button
+const scrollProgress = document.getElementById('scroll-progress');
+const backToTopBtn = document.getElementById('back-to-top');
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('opacity-100', 'translate-y-0');
-                entry.target.classList.remove('opacity-0', 'translate-y-10');
-                
-                if (entry.target.classList.contains('stat-number')) {
-                    animateCounter(entry.target);
-                }
-            }
-        });
-    }, observerOptions);
+function updateScrollUI() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
 
-    // Select all sections and apply initial hidden states
-    const sections = document.querySelectorAll('section');
-    sections.forEach((section, index) => {
-        section.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-1000');
-        section.style.transitionDelay = `${index * 10}ms`;
-        observer.observe(section);
+    if (scrollProgress) {
+        scrollProgress.style.width = `${progress}%`;
+    }
+
+    if (backToTopBtn) {
+        if (scrollTop > 400) {
+            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+        } else {
+            backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+        }
+    }
+}
+
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+updateScrollUI();
+
+if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 
-// Ensure it runs after the DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScrollAnimations);
-} else {
-    initScrollAnimations();
+// Copy Email with Toast
+const copyToast = document.getElementById('copy-toast');
+let toastTimeout;
+
+document.querySelectorAll('[data-copy-email]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email');
+        try {
+            await navigator.clipboard.writeText(email);
+        } catch {
+            // Fallback for older browsers
+            const input = document.createElement('input');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            input.remove();
+        }
+
+        if (copyToast) {
+            copyToast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            copyToast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                copyToast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                copyToast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+    });
+});
+
+// Project Filters
+const filterBtns = document.querySelectorAll('.project-filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-project-filter');
+
+        filterBtns.forEach(b => {
+            b.classList.remove('bg-brand-500', 'text-white', 'border-brand-500');
+            b.classList.add('border-slate-300', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-400', 'hover:border-brand-500', 'hover:text-brand-500');
+        });
+        btn.classList.add('bg-brand-500', 'text-white', 'border-brand-500');
+        btn.classList.remove('border-slate-300', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-400', 'hover:border-brand-500', 'hover:text-brand-500');
+
+        projectCards.forEach(card => {
+            const status = card.getAttribute('data-project-status');
+            if (filter === 'All' || status === filter) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    });
+});
+
+// Language Toggle (EN / ES) with localStorage persistence
+const langBtn = document.getElementById('lang-toggle');
+
+function applyLanguage(lang) {
+    const dict = { ...(translations[lang] || translations.en), ...(contentTranslations[lang] || contentTranslations.en) };
+    const htmlDict = htmlTranslations[lang] || htmlTranslations.en;
+    const years = getYearsOfExperience();
+
+    document.documentElement.lang = lang;
+    if (langBtn) langBtn.textContent = lang.toUpperCase();
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (htmlDict[key]) el.innerHTML = htmlDict[key].replace(/__YEARS__/g, String(years));
+    });
 }
 
-document.addEventListener('astro:page-load', () => {
-    initScrollAnimations();
-});
+const savedLang = localStorage.getItem('lang') || 'en';
+applyLanguage(savedLang);
+
+if (langBtn) {
+    langBtn.addEventListener('click', () => {
+        const nextLang = document.documentElement.lang === 'es' ? 'en' : 'es';
+        localStorage.setItem('lang', nextLang);
+        applyLanguage(nextLang);
+    });
+}

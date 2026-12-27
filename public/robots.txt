@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexvaquero19.github.io/portfolio/sitemap-index.xml

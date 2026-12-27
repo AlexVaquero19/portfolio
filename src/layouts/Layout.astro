@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../fonts/google-font.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 interface Props {
   title?: string;
@@ -26,22 +27,45 @@ const {
   <meta property="og:url" content="https://alexvaquero19.github.io/portfolio/">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
-  <meta property="og:image" content="/portfolio/img/me.jpg">
+  <meta property="og:image" content="https://alexvaquero19.github.io/portfolio/img/me.webp">
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://alexvaquero19.github.io/portfolio/">
   <meta property="twitter:title" content={title}>
   <meta property="twitter:description" content={description}>
-  <meta property="twitter:image" content="/portfolio/img/me.jpg">
+  <meta property="twitter:image" content="https://alexvaquero19.github.io/portfolio/img/me.webp">
   
-  <!-- Fonts & Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin>
-  <link rel="icon" type="image/svg+xml" href="/portfolio/img/icon.svg">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}/img/icon.svg`}>
+
+  <!-- Prevent theme flash on load -->
+  <script is:inline>
+    (() => {
+      const theme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = theme === 'dark' || (!theme && prefersDark);
+      document.documentElement.classList.add('preload');
+      document.documentElement.classList.toggle('dark', isDark);
+    })();
+  </script>
 </head>
 
 <body class="bg-slate-50 dark:bg-brand-950 text-slate-900 dark:text-slate-300 transition-colors duration-300">
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1 w-0 bg-gradient-to-r from-brand-500 to-cyan-400 z-[120] transition-[width] duration-150"></div>
+
   <slot />
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" aria-label="Back to top" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/30 flex items-center justify-center opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:scale-110 hover:bg-brand-600 cursor-pointer">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Copy Toast Notification -->
+  <div id="copy-toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+    <i class="fas fa-check mr-2 text-brand-400"></i><span data-i18n="toast.copied">Email copied!</span>
+  </div>
   
   <script src="../scripts/main.js"></script>
 </body>

@@ -2,7 +2,6 @@ export const personalInfo = {
   name: "Alejandro Vaquero Toba",
   title: "Software Developer",
   email: "vaquero.alejandro19@gmail.com",
-  phone: "+34 607 882 218",
   location: "Madrid, Spain",
   birthDate: "19/04/1999",
   github: "https://github.com/AlexVaquero19",

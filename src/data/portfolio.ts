@@ -267,21 +267,8 @@ export const projects = [
     technologies: ["Astro", "Tailwind CSS", "Chart.js", "Leaflet.js"]
   },
   {
-    title: "Wallpaper Automation",
-    description: "Advanced Python tool using Selenium for automated high-resolution wallpaper discovery and synchronization across devices.",
-    featured: false,
-    status: "Open Source",
-    link: "https://github.com/AlexVaquero19/ScrapingWallpapers",
-    linkType: "github",
-    achievements: [
-      "Automated scraping with retry logic",
-      "Image quality filtering & sorting"
-    ],
-    technologies: ["Python", "Selenium"]
-  },
-  {
     title: "Python Full-Stack Course",
-    description: "Comprehensive Python application development course covering backend, frontend, databases, and containerization. Includes Jupyter notebooks and practical examples.",
+    description: "Full-stack Python course covering backend, frontend, databases, and Docker with practical examples.",
     featured: false,
     status: "Education",
     link: "https://github.com/AlexVaquero19/Python_Course",
@@ -293,5 +280,21 @@ export const projects = [
       "Docker containerization"
     ],
     technologies: ["Python", "JavaScript", "HTML/CSS", "Docker", "Jupyter"]
+  },
+  {
+    title: "Weather App",
+    description: "A simple weather application that fetches and displays current weather information based on user location. Built with Astro and OpenWeatherMap API.",
+    featured: false,
+    wide: true,
+    status: "Open Source",
+    link: "https://alexvaquero19.github.io/WeatherApp/",
+    linkType: "external",
+    achievements: [
+      "Implemented geolocation to fetch user location",
+      "Integrated OpenWeatherMap API for real-time weather data",
+      "Designed responsive UI with Tailwind CSS",
+      "Optimized performance for fast loading times"
+    ],
+    technologies: ["Python", "Selenium"]
   }
 ];

@@ -79,7 +79,10 @@ export const experience = [
     achievements: [
       "Building <strong class='text-slate-900 dark:text-white'>modern web applications with Blazor and .NET 8</strong> for internal aerospace systems",
       "Implementing <strong class='text-slate-900 dark:text-white'>MudBlazor and Radzen component libraries</strong> for enhanced UX",
-      "Managing and optimizing <strong class='text-slate-900 dark:text-white'>SQL Server databases</strong> for mission-critical applications"
+      "Managing and optimizing <strong class='text-slate-900 dark:text-white'>SQL Server databases</strong> for mission-critical applications",
+      "Implemented <strong class='text-slate-900 dark:text-white'>unit and integration tests</strong> to ensure software quality",
+      "Developed the interface for the <strong class='text-slate-900 dark:text-white'>new corporate intranet </strong> with Blazor and .NET 8 to improve user experience and operational efficiency",
+      "Optimized SQL queries and stored procedures to improve application performance and reduce response times"
     ],
     technologies: ["Blazor", ".NET 8", "SQL Server", "MudBlazor"],
     icon: "fa-solid fa-satellite",
@@ -110,7 +113,7 @@ export const experience = [
       "Developed <strong class='text-slate-900 dark:text-white'>WPF desktop applications with .NET 6</strong> for aerospace critical systems",
       "Worked in <strong class='text-slate-900 dark:text-white'>Agile methodology</strong> with sprint planning and daily standups",
       "Implemented <strong class='text-slate-900 dark:text-white'>MVVM pattern with Material Design</strong> for intuitive interfaces"
-    ],
+    ],                           
     technologies: ["WPF", ".NET 6", "MVVM", "Agile"],
     icon: "fas fa-rocket",
     iconColor: "text-purple-500"
@@ -248,7 +251,8 @@ export const projects = [
     achievements: [
       "Developed complete SOAP API for emergency data distribution",
       "Created public web interface with multiple export formats (CSV, JSON, XML)",
-      "Implemented Python web scraping for automated vessel data collection"
+      "Implemented Python web scraping for automated vessel data collection",
+      "Optimized performance for fast loading and smooth interactions"
     ],
     technologies: ["ASP.NET", "SOAP API", "SQL Server", "Python", "Selenium"],
     mainTech: "ASP.NET"
@@ -261,8 +265,11 @@ export const projects = [
     link: "https://alexVaquero19.github.io/Emergencias-Salvamento-Maritimo",
     linkType: "external",
     achievements: [
-      "Interactive data visualization with charts and maps",
-      "Responsive design for desktop and mobile"
+      "Responsive design for desktop and mobile",
+      "Implemented filtering and search functionality for emergency records",
+      "Integrated Leaflet.js for dynamic mapping of emergency locations",
+      "Implemented Chart.js for visual representation of emergency statistics",
+      "Developed with Astro for a modern, fast, and SEO-friendly web experience"
     ],
     technologies: ["Astro", "Tailwind CSS", "Chart.js", "Leaflet.js"]
   },
@@ -274,10 +281,10 @@ export const projects = [
     link: "https://github.com/AlexVaquero19/Python_Course",
     linkType: "github",
     achievements: [
-      "Backend development with Python",
+      "Developed backend with Python",
       "Frontend with HTML/CSS/JS",
-      "Database integration",
-      "Docker containerization"
+      "Implemented database interactions with SQLite",
+      "Containerized applications with Docker for consistent deployment"
     ],
     technologies: ["Python", "JavaScript", "HTML/CSS", "Docker", "Jupyter"]
   },

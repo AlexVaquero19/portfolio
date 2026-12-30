@@ -70,10 +70,10 @@ const statusBorderColors: Record<string, string> = {
           </div>
           
           <div class="space-y-3 text-slate-600 dark:text-slate-400">
-            {featured.achievements.map((achievement) => (
+            {featured.achievements.map((achievement, achIndex) => (
               <div class="flex items-start gap-3">
                 <i class="fas fa-check-circle text-brand-500 mt-1"></i>
-                <span set:html={achievement.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />
+                <span data-i18n={`proj.0.ach.${achIndex}`} set:html={achievement.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />
               </div>
             ))}
           </div>
@@ -105,10 +105,10 @@ const statusBorderColors: Record<string, string> = {
           <p class="text-slate-500 dark:text-slate-400" data-i18n={`proj.${i + 1}.desc`}>{project.description}</p>
           
           <div class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-            {project.achievements.map((achievement) => (
+            {project.achievements.map((achievement, achIndex) => (
               <div class="flex items-start gap-2">
                 <i class="fas fa-star text-amber-500 mt-1"></i>
-                <span>{achievement}</span>
+                <span data-i18n={`proj.${i + 1}.ach.${achIndex}`}>{achievement}</span>
               </div>
             ))}
           </div>

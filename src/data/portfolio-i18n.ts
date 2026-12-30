@@ -90,8 +90,8 @@ export const contentTranslations: Record<'en' | 'es', Record<string, string>> = 
     'proj.0.desc': 'Public data portal providing access to 6+ years of maritime emergency and rescue operations across Spain. Built for Spanish Maritime Rescue Services.',
     'proj.1.title': 'Emergencies & Rescue Operations Dashboard',
     'proj.1.desc': 'Interactive dashboard for visualizing maritime emergencies and rescue operations data. Built with Astro.',
-    'proj.2.title': 'Python Full-Stack Course',
-    'proj.2.desc': 'Full-stack Python course covering backend, frontend, databases, and Docker with practical examples.',
+    'proj.2.title': 'Expenses Monitor',
+    'proj.2.desc': 'A personal finance management application that allows users to track and categorize their expenses. Built with Astro and IndexedDB.',
     'proj.3.title': 'Weather App',
     'proj.3.desc': 'A simple weather application that fetches and displays current weather information based on user location. Built with Astro and OpenWeatherMap API.',
 
@@ -106,10 +106,10 @@ export const contentTranslations: Record<'en' | 'es', Record<string, string>> = 
     'proj.1.ach.3': 'Implemented Chart.js for visual representation of emergency statistics',
     'proj.1.ach.4': 'Developed with Astro for a modern, fast, and SEO-friendly web experience',
 
-    'proj.2.ach.0': 'Developed backend with Python',
-    'proj.2.ach.1': 'Frontend with HTML/CSS/JS',
-    'proj.2.ach.2': 'Implemented database interactions with SQLite',
-    'proj.2.ach.3': 'Containerized applications with Docker for consistent deployment',
+    'proj.2.ach.0': 'Implementación de IndexedDB para el almacenamiento y la recuperación de datos sin conexión',
+    'proj.2.ach.1': 'Diseño de una interfaz intuitiva para facilitar el seguimiento y la categorización de gastos',
+    'proj.2.ach.2': 'Integración de Chart.js para representar visualmente los gastos a lo largo del tiempo',
+    'proj.2.ach.3': 'Optimización del rendimiento para lograr cargas rápidas e interacciones fluidas',
 
     'proj.3.ach.0': 'Implemented geolocation to fetch user location',
     'proj.3.ach.1': 'Integrated OpenWeatherMap API for real-time weather data',
@@ -175,10 +175,10 @@ export const contentTranslations: Record<'en' | 'es', Record<string, string>> = 
     'proj.1.ach.3': 'Implementación de Chart.js para representar estadísticas de emergencias',
     'proj.1.ach.4': 'Desarrollado con Astro para una experiencia web moderna, rápida y optimizada para SEO',
 
-    'proj.2.ach.0': 'Desarrollo del backend con Python',
-    'proj.2.ach.1': 'Frontend con HTML/CSS/JS',
-    'proj.2.ach.2': 'Implementación de interacciones con bases de datos usando SQLite',
-    'proj.2.ach.3': 'Contenerización de aplicaciones con Docker para un despliegue consistente',
+    'proj.2.ach.0': 'Implemented IndexedDB for offline data storage and retrieval',
+    'proj.2.ach.1': 'Designed intuitive UI for easy expense tracking and categorization',
+    'proj.2.ach.2': 'Integrated Chart.js for visual representation of expenses over time',
+    'proj.2.ach.3': 'Optimized performance for fast loading and smooth interactions',
 
     'proj.3.ach.0': 'Implementación de geolocalización para obtener la ubicación del usuario',
     'proj.3.ach.1': 'Integración con la API de OpenWeatherMap para datos meteorológicos en tiempo real',

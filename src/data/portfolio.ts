@@ -274,19 +274,19 @@ export const projects = [
     technologies: ["Astro", "Tailwind CSS", "Chart.js", "Leaflet.js"]
   },
   {
-    title: "Python Full-Stack Course",
-    description: "Full-stack Python course covering backend, frontend, databases, and Docker with practical examples.",
+    title: "Expenses Monitor",
+    description: "A personal finance management application that allows users to track and categorize their expenses. Built with Astro and IndexedDB.",
     featured: false,
-    status: "Education",
-    link: "https://github.com/AlexVaquero19/Python_Course",
-    linkType: "github",
+    status: "Open Source",
+    link: "https://alexvaquero19.github.io/ExpensesMonitor/",
+    linkType: "external",
     achievements: [
-      "Developed backend with Python",
-      "Frontend with HTML/CSS/JS",
-      "Implemented database interactions with SQLite",
-      "Containerized applications with Docker for consistent deployment"
+      "Implemented IndexedDB for offline data storage and retrieval",
+      "Designed intuitive UI for easy expense tracking and categorization",
+      "Integrated Chart.js for visual representation of expenses over time",
+      "Optimized performance for fast loading and smooth interactions"
     ],
-    technologies: ["Python", "JavaScript", "HTML/CSS", "Docker", "Jupyter"]
+    technologies: ["Astro", "JavaScript", "Chart.js", "IndexedDB", "Tailwind CSS"]
   },
   {
     title: "Weather App",
@@ -302,6 +302,6 @@ export const projects = [
       "Designed responsive UI with Tailwind CSS",
       "Optimized performance for fast loading times"
     ],
-    technologies: ["Python", "Selenium"]
+    technologies: ["Astro", "JavaScript", "OpenWeatherMap API", "Tailwind CSS", "Chart.js", "Leaflet.js", "Rainviewer"]
   }
 ];

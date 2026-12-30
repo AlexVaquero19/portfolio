@@ -125,26 +125,26 @@ const navLinks = document.querySelectorAll('nav a[href^="#"]');
 
 function highlightNavigation() {
     let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 150;
-        const sectionHeight = section.clientHeight;
-        
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-        }
-    });
-    
+    const scrollPos = window.scrollY + 150;
+    const isAtBottom = window.scrollY + document.documentElement.clientHeight >= document.documentElement.scrollHeight - 2;
+
+    if (isAtBottom && sections.length > 0) {
+        current = sections[sections.length - 1].getAttribute('id');
+    } else {
+        sections.forEach(section => {
+            if (scrollPos >= section.offsetTop) {
+                current = section.getAttribute('id');
+            }
+        });
+    }
+
     navLinks.forEach(link => {
-        link.classList.remove('text-brand-500');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('text-brand-500');
+        link.classList.remove('text-brand-500', 'drop-shadow-[0_0_8px_rgba(76,151,155,0.65)]');
+        if (current && link.getAttribute('href') === `#${current}`) {
+            link.classList.add('text-brand-500', 'drop-shadow-[0_0_8px_rgba(76,151,155,0.65)]');
         }
     });
 }
-
-// Apply debounce to scroll handlers
-window.addEventListener('scroll', debounce(highlightNavigation, 50));
 
 // Parallax Effect for Hero Section
 function parallaxScroll() {
@@ -237,14 +237,21 @@ document.addEventListener('DOMContentLoaded', () => {
 // Scroll Progress Bar & Back to Top Button
 const scrollProgress = document.getElementById('scroll-progress');
 const backToTopBtn = document.getElementById('back-to-top');
+let isScrollTicking = false;
 
 function updateScrollUI() {
     const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let progress = docHeight > 0 ? scrollTop / docHeight : 0;
+
+    if (docHeight > 0 && scrollTop >= docHeight - 2) {
+        progress = 1;
+    }
+
+    progress = Math.min(1, Math.max(0, progress));
 
     if (scrollProgress) {
-        scrollProgress.style.width = `${progress}%`;
+        scrollProgress.style.transform = `scaleX(${progress})`;
     }
 
     if (backToTopBtn) {
@@ -256,9 +263,22 @@ function updateScrollUI() {
             backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
         }
     }
+
+    highlightNavigation();
+
+    isScrollTicking = false;
 }
 
-window.addEventListener('scroll', updateScrollUI, { passive: true });
+function scheduleScrollUI() {
+    if (!isScrollTicking) {
+        window.requestAnimationFrame(updateScrollUI);
+        isScrollTicking = true;
+    }
+}
+
+window.addEventListener('scroll', scheduleScrollUI, { passive: true });
+window.addEventListener('resize', scheduleScrollUI, { passive: true });
+window.addEventListener('load', updateScrollUI);
 updateScrollUI();
 
 if (backToTopBtn) {

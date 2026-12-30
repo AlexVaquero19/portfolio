@@ -53,7 +53,7 @@ const {
 
 <body class="bg-slate-50 dark:bg-brand-950 text-slate-900 dark:text-slate-300 transition-colors duration-300">
   <!-- Scroll Progress Bar -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-1 w-0 bg-gradient-to-r from-brand-500 to-cyan-400 z-[120] transition-[width] duration-150"></div>
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-full origin-left bg-gradient-to-r from-brand-500 to-cyan-400 z-[120] will-change-transform" style="transform: scaleX(0);"></div>
 
   <slot />
 
